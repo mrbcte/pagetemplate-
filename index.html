@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>mrbcte</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{--bg:#0d1117;--fg:#f0f6fc;--accent:#58a6ff;}
+    body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+         background:var(--bg);color:var(--fg);display:flex;align-items:center;justify-content:center;height:100vh;}
+    .box{text-align:center;max-width:600px;padding:2rem;}
+    h1{font-size:2.5rem;margin:.2rem 0;}
+    .typing{font-size:1.25rem;height:1.5rem;border-right:2px solid var(--accent);white-space:nowrap;overflow:hidden;
+            animation:blink .8s infinite steps(1);}
+    @keyframes blink{50%{border-color:transparent;}}
+    .links{margin-top:2rem;}
+    .links a{color:var(--accent);margin:0 .5rem;text-decoration:none;font-size:1.1rem;}
+    .links a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>mrbcte</h1>
+    <div class="typing" id="type"></div>
+    <div class="links">
+      <a href="https://github.com/mrbcte">GitHub</a>
+      <a href="https://linkedin.com/in/YOUR_LINKEDIN">LinkedIn</a>
+      <a href="https://twitter.com/YOUR_TWITTER">Twitter</a>
+    </div>
+  </div>
+
+  <script>
+    const txt = "Security researcher | CTF player | Gopher";
+    let i=0;
+    const type=document.getElementById('type');
+    function tick(){ type.textContent+=txt[i++]; if(i<txt.length) setTimeout(tick,80); }
+    tick();
+  </script>
+</body>
+</html>
